@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Afework Asfaw — Portfolio</title>
+  <meta name="description" content="Afework Asfaw — Construction Manager with 15+ years experience in road & building projects across Ethiopia. Project planning, supervision, AutoCAD/Primavera, scheduling." />
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <link rel="shortcut icon" href="android-chrome-192x192.png" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b1017;
+      --card: #0f1722;
+      --text: #e7ecf3;
+      --muted: #a9b3c2;
+      --brand: #46a6ff;
+      --brand-2:#7cd1ff;
+      --line: #22405e;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    :root[data-theme="light"]{
+      --bg:#ffffff;
+      --card:#f6f8fb;
+      --text:#0b1017;
+      --muted:#435164;
+      --brand:#1e2a44;
+      --brand-2:#3e74ff;
+      --line:#d6deea;
+      --shadow: 0 8px 20px rgba(0,0,0,.08);
+    }
+    @media (prefers-color-scheme: light){ :root:not([data-theme]){ color-scheme: light; } }
+    @media (prefers-color-scheme: dark){ :root:not([data-theme]){ color-scheme: dark; } }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji"; background:var(--bg); color:var(--text);cursor: url("https://cur.cursors-4u.net/mac/mac-1/mac37.cur"), auto !important;}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    ::selection {
+      background: #2b69a3;
+      color: #fff;
+    }
+    .title { letter-spacing: 1px; }
+
+    /* Header */
+    header{position:sticky;top:0;z-index:1000;backdrop-filter:saturate(1.2) blur(8px);background:linear-gradient(180deg, rgba(11,16,23,.85), rgba(11,16,23,.55));border-bottom:1px solid var(--line)}
+    :root[data-theme="light"] header{background:rgba(255,255,255,.8)}
+    .nav{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 18px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{width:52px;height:52px;object-fit:cover;border-radius:12px;box-shadow:var(--shadow)}
+    .brand h1{font-family:Poppins, sans-serif;font-size:18px;font-weight:800;letter-spacing:.5px;margin:0;line-height:1}
+    .nav-links{display:flex;gap:14px;align-items:center}
+    .nav-links a{padding:10px 12px;border-radius:10px;font-weight:600;color:var(--text);opacity:.85;position:relative}
+    .nav-links a.active{opacity:1}
+    .nav-links a::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;background:linear-gradient(90deg,var(--brand),var(--brand-2));transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+    .nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+    .controls{display:flex;align-items:center;gap:10px}
+    .icon-btn{width:54px;height:38px;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;cursor:pointer;transition:.2s;background:transparent}
+    .icon-btn:hover{transform:translateY(-1px)}
+    .menu-btn{display:none}
+
+    /* Mobile menu */
+    @media (max-width:900px){
+      .menu-btn{display:grid}
+      .nav-links{position:fixed;inset:70px 16px auto 16px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:10px;display:none;flex-direction:column}
+      .nav-links.open{display:flex}
+      .nav-links a{padding:14px 12px;border-radius:10px}
+    }
+
+    /* Sections */
+    section{padding:80px 18px}
+    .container{max-width:1200px;margin:0 auto}
+
+    /* Hero */
+    .hero{display:flex;gap:40px;align-items:flex-start;justify-content:space-between}
+    .hero-content{flex:1}
+    .hero h2{font-family:Poppins, sans-serif;text-transform:uppercase;font-weight:800;font-size:clamp(28px,5vw,60px);margin:0 0 8px}
+    .hero .subtitle{font-size:clamp(18px,2.2vw,28px);font-weight:700;line-height:1.1;margin:0 0 14px;min-height:34px}
+    .hero p{color:var(--muted);font-size:17px;line-height:1.7}
+    .hero-card{border:1px solid var(--line);background:var(--card);padding:14px;border-radius:20px;box-shadow:var(--shadow)}
+    .hero-photo{border-radius:16px;box-shadow:var(--shadow)}
+    .cta{display:flex;gap:12px;margin-top:18px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);font-weight:700}
+    .btn.primary{background:linear-gradient(90deg,var(--brand),var(--brand-2));color:#031120;border:none}
+
+    @media (max-width:900px){.hero{flex-direction:column}}
+
+    /* Companies carousel */
+    .carousel-wrap{flex:0 0 300px;margin-top:0}
+    .carousel-title{font-family:Poppins,sans-serif;font-size:22px;font-weight:700;margin:12px 0 6px;color:var(--muted)}
+    .carousel-container{position:relative;width:100%;max-height:300px;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+    .carousel-track{display:flex;flex-direction:column;height:100%;transition:transform 0.5s ease}
+    .company{flex:0 0 60px;margin:10px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.00));color:var(--text);display:flex;align-items:center;justify-content:center;border-radius:10px;font-weight:700;text-align:center;box-shadow:var(--shadow)}
+    .carousel-nav{display:flex;justify-content:center;gap:15px;margin-top:15px}
+    .carousel-nav button{width:20px;height:20px;border:none;border-radius:50%;background:#a9b3c2;cursor:pointer;transition:all 0.3s ease, transform 0.5s ease;box-shadow:0 4px 8px rgba(0,0,0,0.2);position:relative;overflow:hidden}
+    .carousel-nav button::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(120deg, transparent, #46a6ff, transparent);animation:slideGlow 2s infinite}
+    .carousel-nav button:hover,.carousel-nav button.active{background:#46a6ff;transform:scale(1.2);box-shadow:0 6px 12px rgba(70,166,255,0.4)}
+    .carousel-nav button.active::before{animation:none;background:linear-gradient(120deg, transparent, #7cd1ff, transparent)}
+    @keyframes slideGlow{0%{left:-100%}20%{left:0}100%{left:100%}}
+
+    /* Section titles */
+    .title{font-family:Poppins,sans-serif;font-size:34px;font-weight:800;text-transform:uppercase;margin:0 0 6px}
+    .line{height:2px;background:linear-gradient(90deg,var(--brand),transparent);border:0;margin:14px 0 26px}
+
+    /* About */
+    .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px}
+    .about-card{border:1px solid var(--line);background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:18px}
+    .about-card img{border-radius:14px}
+    .lead{font-size:18px;color:var(--muted);line-height:1.8}
+    @media (max-width:950px){.about-grid{grid-template-columns:1fr}}
+
+    /* Experience timeline */
+    .timeline{position:relative;margin-left:12px}
+    .timeline::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:2px;background:var(--line)}
+    .job{position:relative;margin:0 0 22px 32px;padding:16px;border:1px solid var(--line);background:var(--card);border-radius:14px;box-shadow:var(--shadow)}
+    .job::before{content:"";position:absolute;left:-24px;top:22px;width:12px;height:12px;border-radius:50%;background:linear-gradient(90deg,var(--brand),var(--brand-2));box-shadow:0 0 0 3px var(--bg)}
+    .job h3{margin:0 0 4px;font-size:20px}
+    .job .role{font-weight:700}
+    .job .dates{color:var(--muted);font-size:14px;margin:2px 0 10px}
+    .job ul{margin:0;padding-left:18px;color:var(--muted)}
+
+    /* Education */
+    .edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+    .edu{border:1px solid var(--line);background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:16px}
+    .edu h4{margin:0 0 6px}
+    .edu .school{font-weight:600}
+    .edu .years{color:var(--muted)}
+
+    /* Skills */
+    .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+    .skill{background:var(--card);border:1px solid var(--line);padding:14px;border-radius:12px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:var(--shadow);transition:transform .2s}
+    .skill:hover{transform:translateY(-2px)}
+
+    /* Certs */
+    .cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    .cert{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:var(--shadow);cursor:pointer}
+    .cert img{width:100%;height:180px;object-fit:cover}
+
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:2000}
+    .modal.open{display:flex}
+    .modal img{max-width:92vw;max-height:90vh;border-radius:12px}
+    .modal .close{position:absolute;top:20px;right:20px;font-size:30px;color:#fff;cursor:pointer}
+
+    /* Contact */
+    .contact-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+    .card{border:1px solid var(--line);background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:16px}
+
+    /* Footer */
+    footer{border-top:1px solid var(--line);padding:20px 18px;color:var(--muted)}
+    .footer-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+
+    /* Reveal on scroll */
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease}
+    .reveal.show{opacity:1;transform:none}
+    .glow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background: radial-gradient(circle at var(--x, 5%) var(--y, 5%), rgba(0, 255, 255, 0.3), transparent 4%);
+      z-index: 999;
+    }
+    /* CV section */
+    .cv-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .cv-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .cv-actions .btn {
+      padding: 10px 15px;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .cv-actions .btn.primary {
+      background: linear-gradient(90deg, var(--brand), var(--brand-2));
+      color: #031120;
+    }
+    .cv-actions .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(70, 166, 255, 0.3);
+    }
+    .cv-actions .btn.primary:hover {
+      box-shadow: 0 6px 15px rgba(70, 166, 255, 0.5);
+    }
+    .hero h2 {
+      background: linear-gradient(90deg, #46a6ff, #7cd1ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    /* SVG Filter for Gooey Effect */
+    svg {
+      position: absolute;
+      width: 0;
+      height: 0;
+    }
+  </style>
+  <svg>
+    <filter id="goo">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+      <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="goo" />
+      <feBlend in="SourceGraphic" in2="goo" />
+    </filter>
+  </svg>
+</head>
+<body>
+  <div class="glow"></div>
+  <!-- Header / Navigation -->
+  <header aria-label="Main navigation">
+    <nav class="nav" id="nav">
+      <div class="brand">
+        <a href="#home" class="brand-link" aria-label="Home">
+          <img src="AAlogo.jpg" alt="Afework logo" loading="eager" />
+        </a>
+      </div>
+      <div class="nav-links" id="navLinks" role="navigation" aria-label="Sections">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#certificates" class="nav-link">Certificates</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+      <div class="controls">
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle theme" style="color: rgb(70, 166, 255);font-weight: 700;"><i class="bx bx-moon"></i></button>
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Toggle menu"><i class='bx bx-menu'></i></button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="container hero">
+    <div class="hero-content">
+      <h2>Afework Asfaw</h2>
+      <div class="subtitle" id="typed">I'm <span id="typedText"></span></div>
+      <p>
+        I am an experienced Construction Manager with over 15 years of expertise in building and road projects across Ethiopia. 
+        <br> Skilled in project planning, supervision, and delivery of large‑scale infrastructure. <br> Educated with multiple 
+        degrees in Construction Management, Civil Engineering, and Real Property Valuation. <br>
+        Passionate about delivering high‑quality projects that support sustainable development.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=askymcon@gmail.com" target="_blank" rel="noopener">
+          <i class='bx bx-envelope'></i> Email Me
+        </a>
+        <a class="btn" href="#experience"><i class='bx bx-timer'></i> View Experience</a>
+      </div>
+    </div>
+    <div class="carousel-wrap">
+      <div class="carousel-title">Companies I Have Worked With and Serve Now</div>
+      <div class="carousel-container">
+        <div class="carousel-track" id="carouselTrack">
+          <div class="company">Ambaye General Trading PLC</div>
+          <div class="company">Berta Construction</div>
+          <div class="company">Lalibella Engineering</div>
+          <div class="company">AA Housing Development Office</div>
+          <div class="company">EEPA</div>
+          <div class="company">GTZ International Service</div>
+          <div class="company">IBM</div>
+        </div>
+      </div>
+      <div class="carousel-nav" id="carouselNav"></div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="container reveal">
+    <h3 class="title">About Me</h3>
+    <hr class="line" />
+    <div class="about-grid">
+      <div class="about-card">
+        <img src="About image.png" alt="Afework working on plans" loading="lazy" />
+      </div>
+      <div class="about-card">
+        <p class="lead">
+          I thrive on turning complex construction visions into reality with hands‑on leadership.  My journey spans degrees in Civil Engineering, Computer Science, and more. I love tackling challenges to create lasting infrastructure that uplifts communities. Drop me a line — let’s construct something extraordinary together!
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=askymcon@gmail.com" target="_blank" rel="noopener"><i class='bx bx-envelope'></i> Email Me</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education" class="container reveal">
+    <h3 class="title">Education</h3>
+    <hr class="line" />
+    <div class="edu-grid">
+      <div class="edu">
+        <h4><img src="AASTU.png" style="width: 25px;">M.Sc. Construction Technology & Management</h4>
+        <div class="school">Addis Ababa University, Ethiopia</div>
+        <div class="years">2022</div>
+      </div>
+      <div class="edu">
+        <h4><img src="techzone.png" style="width: 25px;">B.Sc. Construction Management</h4>
+        <div class="school">Tech-Zone Engineering and Business College</div>
+        <div class="years">2013</div>
+      </div>
+      <div class="edu">
+        <h4><img src="hilcoe.png" style="width: 25px;">B.Sc. Computer Science</h4>
+        <div class="school">HiLCOE School of Computer Science</div>
+        <div class="years">2007</div>
+      </div>
+      <div class="edu">
+        <h4><img src="ECSU.png" style="width: 25px;">M.Sc. Real Property Valuation</h4>
+        <div class="school">Ethiopian Civil Service University</div>
+        <div class="years">2025</div>
+      </div>
+      <div class="edu">
+        <h4><img src="AAU.png" style="width: 25px;">Advanced Diploma in Civil Engineering</h4>
+        <div class="school">Addis Ababa University</div>
+        <div class="years">1997</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="container reveal">
+    <h3 class="title">Skills</h3>
+    <hr class="line" />
+    <div class="skills-grid">
+      <div class="skill">Construction Management <i class='bx bx-check'></i></div>
+      <div class="skill">Project Planning <i class='bx bx-check'></i></div>
+      <div class="skill">Site Supervision <i class='bx bx-check'></i></div>
+      <div class="skill">Structural Engineering <i class='bx bx-check'></i></div>
+      <div class="skill">Road Construction <i class='bx bx-check'></i></div>
+      <div class="skill">Building Construction <i class='bx bx-check'></i></div>
+      <div class="skill">Project Management<i class='bx bx-check'></i></div>
+      <div class="skill">Cost Estimation <i class='bx bx-check'></i></div>
+      <div class="skill">Quality Control <i class='bx bx-check'></i></div>
+      <div class="skill">Project Execution<i class='bx bx-check'></i></div>
+      <div class="skill">Safety Management <i class='bx bx-check'></i></div>
+      <div class="skill">Operational Systems<i class='bx bx-check'></i></div>
+      <div class="skill">AutoCAD <i class='bx bx-cog'></i></div>
+      <div class="skill">MS Project <i class='bx bx-cog'></i></div>
+      <div class="skill">Primavera P6 <i class='bx bx-cog'></i></div>
+      <div class="skill">Revit (basic) <i class='bx bx-cog'></i></div>
+      <div class="skill">Power BI (reporting) <i class='bx bx-cog'></i></div>
+      <div class="skill">Strategic Planning <i class='bx bx-line-chart'></i></div>
+      <div class="skill">Field Engineer<i class='bx bx-line-chart'></i></div>
+      <div class="skill">Resource Allocation <i class='bx bx-line-chart'></i></div>
+      <div class="skill">Team Leadership <i class='bx bx-line-chart'></i></div>
+      <div class="skill">Contract Administration <i class='bx bx-line-chart'></i></div>
+      <div class="skill">Stakeholder Coordination <i class='bx bx-line-chart'></i></div>
+      <div class="skill">Work Program Management <i class='bx bx-line-chart'></i></div>
+      <div class="skill">Real Property Valuation <i class='bx bx-star'></i></div>
+      <div class="skill">Infrastructure Development <i class='bx bx-star'></i></div>
+      <div class="skill">Infrastructure Delivery <i class='bx bx-star'></i></div>
+      <div class="skill">Problem Solving <i class='bx bx-star'></i></div>
+      <div class="skill">Communication Skills <i class='bx bx-star'></i></div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="container reveal">
+    <h3 class="title">Work Experience</h3>
+    <hr class="line" />
+    <div class="timeline">
+      <article class="job">
+        <h3>Ambaye General Trading PLC</h3>
+        <div class="role">Construction Manager / Department Head</div>
+        <div class="dates">September 2022 – Present</div>
+        <ul>
+          <li>Led strategic planning, staffing, and scheduling for multiple construction projects.</li>
+          <li>Oversaw progress reporting, material quality control, and compliance with scope.</li>
+          <li>Developed and implemented systems for field operations and decision‑making.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <h3>Ethio Canadian Business Group</h3>
+        <div class="role">Construction Department Head</div>
+        <div class="dates">October 2020 – August 2022</div>
+        <ul>
+          <li>Managed construction department operations and coordinated with stakeholders.</li>
+          <li>Supervised large‑scale infrastructure projects, ensuring timely delivery.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <h3>Dawit Wondimu Building Construction</h3>
+        <div class="role">Construction Department Head</div>
+        <div class="dates">December 2016 – October 2020</div>
+        <ul>
+          <li>Oversaw building construction projects from planning to execution.</li>
+          <li>Implemented cost estimation and quality control measures.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <h3>Hafcon Construction</h3>
+        <div class="role">Project Manager</div>
+        <div class="dates">May 2014 – April 2016</div>
+        <ul>
+          <li>Managed road construction, major/minor structures, and project schedules for Yeka Abado Condominium Road Project (175M ETB).</li>
+          <li>Directed contractor teams, supervised works, and ensured material quality.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <h3>Owned Firm</h3>
+        <div class="role">General Manager</div>
+        <div class="dates">May 2008 – August 2014</div>
+        <ul>
+          <li>Project Engineer for Goffa Site Apartment Building Projects (350M ETB) under Addis Ababa Housing Development Project.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <h3>GTZ International Services</h3>
+        <div class="role">Project Manager / Site Engineer</div>
+        <div class="dates">September 2004 – June 2006</div>
+        <ul>
+          <li>Managed Lideta Millfolli, Kolfe Keranyo, and Kolfe Keranyo Apartment Projects.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <h3>Lalibela Engineering & Construction Enterprise</h3>
+        <div class="role">Office Engineer / Construction Engineer</div>
+        <div class="dates">June 2003 – September 2004</div>
+        <ul>
+          <li>Managed Bole Gerji Apartment Building Project (42.5M ETB) from planning to execution.</li>
+          <li>Supervised structural works including bridges and culverts.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <h3>Satcon Construction</h3>
+        <div class="role">Office Engineer / Project Manager</div>
+        <div class="dates">November 2000 – October 2001</div>
+        <ul>
+          <li>Managed Chagni‑Wombera RR50 Road Project and Tekeze Hydropower Access Road Project.</li>
+          <li>Led structural section, bridge and culvert construction, and field design verification.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <h3>Berta Construction</h3>
+        <div class="role">Building Engineer / Structural Engineer</div>
+        <div class="dates">October 1997 – November 2000</div>
+        <ul>
+          <li>Managed Serdo‑Afdera RR50 Road Project (180.25M ETB).</li>
+          <li>Oversaw road and structural works, campsite facilities, and quality control.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- Certificates -->
+  <section id="certificates" class="container reveal">
+    <h3 class="title">Certificates</h3>
+    <hr class="line" />
+    <div class="cert-grid" id="certGrid">
+      <figure class="cert"><img src="lalibela.jpg" alt="Certificate Lalibela Engineering" loading="lazy"></figure>
+      <figure class="cert"><img src="gtz.jpg" alt="Certificate GTZ International Services" loading="lazy"></figure>
+      <figure class="cert"><img src="project office.jpg" alt="Certificate Project Office" loading="lazy"></figure>
+      <figure class="cert"><img src="structural mehandis.jpg" alt="Certificate Structural Mehandis" loading="lazy"></figure>
+      <figure class="cert"><img src="scheduling.jpg" alt="Certificate Scheduling" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="container reveal">
+    <h3 class="title">Contact Me</h3>
+    <hr class="line" />
+    <div class="contact-cards">
+      <div class="card">
+        <h4><i class='bx bx-phone'></i> Phone</h4>
+        <p><a href="tel:+251901091069">+251 901 091 069</a></p>
+      </div>
+      <div class="card">
+        <h4><i class='bx bx-envelope'></i> Email</h4>
+        <p><a href="https://mail.google.com/mail/?view=cm&fs=1&to=askymcon@gmail.com" target="_blank" rel="noopener">Compose in Gmail</a></p>
+      </div>
+      <div class="card">
+        <h4><i class='bx bxl-linkedin'></i> LinkedIn</h4>
+        <p><a href="https://www.linkedin.com/in/afework-asfaw-7b7217159/" target="_blank" rel="noopener">View Profile</a></p>
+      </div>
+      <div class="card">
+        <h4><i class='bx bx-map'></i> Location</h4>
+        <p>Addis Ababa, Ethiopia</p>
+      </div>
+      <div class="card cv-card">
+        <h4><i class='bx bx-file'></i> Full CV</h4>
+        <div class="cv-actions">
+          <a href="Afework_Asfaw_CV.pdf" download="Afework_Asfaw_CV.pdf" class="btn primary" target="_blank" rel="noopener">
+            <i class='bx bx-download'></i> Download
+          </a>
+          <a href="Afework_Asfaw_CV.pdf" class="btn" target="_blank" rel="noopener">
+            <i class='bx bx-search'></i> View
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <small>Designed by <a href="https://mail.google.com/mail/?view=cm&fs=1&to=jhonafework1s@gmail.com" target="_blank" rel="noopener">Yohannes Afework</a>.</small>
+      <small>&copy; 2025. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <!-- Modal for certificates -->
+  <div class="modal" id="imgModal" aria-hidden="true" aria-label="Certificate full view">
+    <span class="close" id="closeModal" aria-label="Close"><i class='bx bx-x'></i></span>
+    <img id="modalImg" alt="Certificate" />
+  </div>
+
+  <script>
+    // THEME TOGGLE
+    const themeBtn = document.getElementById('themeBtn');
+    const root = document.documentElement;
+    const storedTheme = localStorage.getItem('theme');
+    if(storedTheme){ root.setAttribute('data-theme', storedTheme); }
+    themeBtn.addEventListener('click',()=>{
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      themeBtn.innerHTML = next === 'light' ? "<i class='bx bx-moon'></i>" : "<i class='bx bx-sun'></i>";
+    });
+
+    // MOBILE MENU
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click',()=> navLinks.classList.toggle('open'));
+    document.addEventListener('click',(e)=>{
+      if(!e.target.closest('#nav') && navLinks.classList.contains('open')) navLinks.classList.remove('open');
+    });
+
+    // TYPED EFFECT
+    const roles = [
+      'Construction Manager',
+      'Civil Work Supervision',
+      'Autocad/Primavera',
+      'Project Scheduling'
+    ];
+    let ri = 0, ci = 0, deleting = false;
+    const typedEl = document.getElementById('typedText');
+    function typeLoop(){
+      const word = roles[ri];
+      if(!deleting){
+        typedEl.textContent = word.slice(0, ++ci);
+        if(ci === word.length){ deleting = true; setTimeout(typeLoop, 900); return; }
+      }else{
+        typedEl.textContent = word.slice(0, --ci);
+        if(ci === 0){ deleting = false; ri = (ri+1) % roles.length; }
+      }
+      setTimeout(typeLoop, deleting ? 40 : 70);
+    }
+    typeLoop();
+
+    // REVEAL ON SCROLL
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{ if(entry.isIntersecting){ entry.target.classList.add('show'); } });
+    }, {threshold: 0.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+    // SCROLLSPY
+    const links = Array.from(document.querySelectorAll('.nav-link'));
+    const sections = links.map(a => document.querySelector(a.getAttribute('href')));
+    const spy = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        const idx = sections.indexOf(entry.target);
+        if(entry.isIntersecting){
+          links.forEach(l=>l.classList.remove('active'));
+          links[idx]?.classList.add('active');
+        }
+      });
+    }, {rootMargin: '-40% 0px -55% 0px', threshold: 0});
+    sections.forEach(sec=>sec && spy.observe(sec));
+
+    // CERTIFICATE MODAL
+    const grid = document.getElementById('certGrid');
+    const modal = document.getElementById('imgModal');
+    const modalImg = document.getElementById('modalImg');
+    const closeModal = document.getElementById('closeModal');
+    grid.addEventListener('click', (e)=>{
+      const img = e.target.closest('img');
+      if(!img) return;
+      modalImg.src = img.src; modalImg.alt = img.alt; modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
+    });
+    closeModal.addEventListener('click', ()=>{ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); });
+    modal.addEventListener('click', (e)=>{ if(e.target === modal) closeModal.click(); });
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape' && modal.classList.contains('open')) closeModal.click(); });
+    const glow = document.querySelector('.glow');
+    document.addEventListener('mousemove', e => {
+      glow.style.setProperty('--x', e.clientX + 'px');
+      glow.style.setProperty('--y', e.clientY + 'px');
+    });
+
+    // CAROUSEL WITH PAGINATION
+    const track = document.getElementById('carouselTrack');
+    const companies = track.getElementsByClassName('company');
+    const nav = document.getElementById('carouselNav');
+    const itemsPerPage = 5;
+    let currentPage = 0;
+
+    function updateCarousel() {
+      const totalPages = Math.ceil(companies.length / itemsPerPage);
+      const offset = -currentPage * (60 * itemsPerPage + 10 * (itemsPerPage - 1));
+      track.style.transform = `translateY(${offset}px)`;
+
+      nav.innerHTML = '';
+      for (let i = 0; i < totalPages; i++) {
+        const button = document.createElement('button');
+        button.addEventListener('click', () => {
+          currentPage = i;
+          updateCarousel();
+          track.style.transition = 'transform 0.5s ease';
+          setTimeout(() => {
+            track.style.transition = 'none';
+          }, 500);
+        });
+        if (i === currentPage) button.classList.add('active');
+        nav.appendChild(button);
+      }
+    }
+
+    window.addEventListener('load', updateCarousel);
+  </script>
+</body>
+</html>
